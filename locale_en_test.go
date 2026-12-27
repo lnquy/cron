@@ -128,6 +128,9 @@ func en_TestCases() []localeTestCase {
 		// Error
 		{inExpr: "sdlksldksldksd", outErr: InvalidExprError, outDesc: ""},
 		{inExpr: "", outErr: InvalidExprError, outDesc: ""},
+		{inExpr: "1 1 1 x 1", outErr: InvalidExprMonthError, outDesc: ""},
+		{inExpr: "0 0 * JAN,xyz *", outErr: InvalidExprMonthError, outDesc: ""},
+		{inExpr: "0 0 * 1-3x *", outErr: InvalidExprMonthError, outDesc: ""},
 		{inExpr: "0 30 14 1W,15W * ? *", outErr: InvalidExprDayOfMonthError, outDesc: ""},
 	}
 }

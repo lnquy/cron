@@ -67,7 +67,7 @@ func TestExpressionDescriptor_ToDescription(t *testing.T) {
 						t.Errorf("%d. %s: expected return empty string when error, got '%v'", i, tc.name, gotDesc)
 						return
 					}
-					return
+					continue
 				}
 
 				if gotDesc != tc.outDesc {

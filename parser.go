@@ -28,6 +28,7 @@ var (
 
 	rangeRegex = regexp.MustCompile(`^[*\-,]`)
 
+	invalidCharsMonthRegex  = regexp.MustCompile(`[^0-9*,/-]`)
 	invalidCharsDOWDOMRegex = regexp.MustCompile(`[a-km-vx-zA-KM-VX-Z]`)
 )
 
@@ -322,9 +323,9 @@ func (p *cronParser) validate(exprParts []string) (err error) {
 	if invalidCharsDOWDOMRegex.MatchString(exprParts[3]) {
 		return fmt.Errorf("DOM contains invalid values: %w", InvalidExprDayOfMonthError)
 	}
-	// Month
+	// Month names have already been converted to numbers.
 	matches = getNumbersFunc(exprParts[4])
-	if !isValidNumbers(matches, 1, 12) {
+	if invalidCharsMonthRegex.MatchString(exprParts[4]) || !isValidNumbers(matches, 1, 12) {
 		return fmt.Errorf("month contains invalid values: %w", InvalidExprMonthError)
 	}
 	// Day of week
